@@ -26,5 +26,8 @@ export class RaceService {
     return this.http.put(`${environment.apiUrl}/race/launch/${raceId}/${droneIndex}`, {});
   }
 
+  launchAllDrones(raceId: string): Observable<any> {
+    return this.http.put(`${environment.apiUrl}/race/launchAll/${raceId}`, {});
+  }
 
 }

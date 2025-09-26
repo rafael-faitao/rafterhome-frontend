@@ -6,7 +6,7 @@
 
     <div class="launch">
         <button (click)="launchDrone()">
-            <span *ngIf="isFlying; else playIcon">&#10074;&#10074;</span>
+            <span *ngIf="drone.flying; else playIcon"># {{drone.id + 1}}</span>
             <ng-template #playIcon>&#9658;</ng-template>
         </button>
     </div>

@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, EventEmitter } from '@angular/core';
 import { Drone } from '../models/Drone';
 import { TrackConfig } from '../models/TrackConfig';
 import { RaceService } from './race.service';
@@ -20,7 +20,6 @@ export class LiveRaceComponent {
   launchedDronesCount: number = 0;
 
   drones: Drone[] = [];
-
   stops = new Array(10);
 
 
@@ -34,7 +33,8 @@ export class LiveRaceComponent {
       this.drones = response.drones.map((drone, index) => ({
         id: drone.id,
         currentStop: 0,
-        speedArray: []
+        speedArray: [],
+        flying: false
       }));
 
       this.socket.emit('joinRace', { raceId: this.raceId });
@@ -65,12 +65,20 @@ export class LiveRaceComponent {
   launchDrone(index: number) {
     this.raceService.launchDrone(this.raceId, index).subscribe((response) => {
       this.launchedDronesCount++;
+      this.drones[index].flying = true;
     });
   }
 
   resetRace() {
     this.showWinnersModal = false;
     window.location.reload();
+  }
+
+  launchAllDrones() {
+    this.raceService.launchAllDrones(this.raceId).pipe(take(1)).subscribe((response) => {
+      this.launchedDronesCount = this.drones.length;
+      this.drones.forEach(drone => drone.flying = true);
+    });
   }
 
 }

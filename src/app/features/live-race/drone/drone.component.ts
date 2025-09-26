@@ -17,10 +17,12 @@ export class DroneComponent {
   @Input()
   trackConfig!: TrackConfig;
 
-  isFlying: boolean = false;
 
   launchDrone() {
+    if (this.drone.flying) {
+      return;
+    }
     this.onDroneLaunched.emit();
-    this.isFlying = true;
+    this.drone.flying = true;
   }
 }
