@@ -21,6 +21,8 @@ export class LiveRaceComponent {
 
   drones: Drone[] = [];
 
+  stops = new Array(10);
+
 
   constructor(private raceService: RaceService) {
     this.socket = this.raceService.connectToSocket();

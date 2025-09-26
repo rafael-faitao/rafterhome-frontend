@@ -8,7 +8,9 @@
         </div>
         <div class="track">
             <div class="finish-line" [style.bottom]="trackConfig.stopHeight * 11 + 'rem'">
-                End
+            </div>
+            <div class="stop" *ngFor="let stop of stops; let i = index" [style.height]="trackConfig.stopHeight + 'rem'" [style.bottom]="trackConfig.stopHeight * (10 - i) + 'rem'">
+                <span class="stop-label">{{ i + 1 }}</span>
             </div>
         </div>
     </div>

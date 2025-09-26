@@ -10,26 +10,23 @@
           <div class="winner-crown">👑</div>
           <h3>Winner!</h3>
           <div class="winner-card">
-            <div class="drone-id">Drone #{{ winnersArray[0] + 1 }}</div>
+            <div class="drone-id">Drone #{{ winner + 1 }}</div>
             <div class="winner-badge">🥇 1st Place</div>
           </div>
         </div>
 
-        <div class="other-finishers" *ngIf="winnersArray.length > 1">
+        <div class="other-finishers" *ngIf="others.length > 0">
           <h4>Other Finishers</h4>
           <div class="finisher-list">
-            <div class="finisher-card" *ngFor="let drone of winnersArray; let i = index">
-              <ng-container *ngIf="i > 0">
+            <div class="finisher-card" *ngFor="let drone of others; let i = index">
                 <div class="position-badge">
                 <span *ngIf="i === 0">🥈</span>
                 <span *ngIf="i === 1">🥉</span>
                 <span *ngIf="i === 2">4th</span>
               </div>
               <div class="drone-info">
-                <span class="drone-id">Drone #{{ winnersArray[i + 1] }}</span>
-                <span class="position">{{ i + 2 }}{{ getOrdinalSuffix(i + 2) }} Place</span>
+                <span class="drone-id">Drone #{{ others[i] }}</span>
               </div>
-              </ng-container>
             </div>
           </div>
         </div>

@@ -12,23 +12,22 @@ export interface Drone {
   templateUrl: './scoreboard-modal.component.html',
   styleUrl: './scoreboard-modal.component.scss'
 })
-export class ScoreboardModalComponent {
+export class ScoreboardModalComponent  {
   @Input() winnersArray: number[] = [];
   @Output() closeModalEvent = new EventEmitter<void>();
 
-  get winner(): number | undefined {
-    return this.winnersArray[0];
+  winner: number = -1;
+  others: number[] = [];
+
+  constructor() {
   }
 
+  ngOnInit() {
+    this.winner = this.winnersArray[0] || 0;
 
-
-  getOrdinalSuffix(num: number): string {
-    const j = num % 10;
-    const k = num % 100;
-    if (j === 1 && k !== 11) return 'st';
-    if (j === 2 && k !== 12) return 'nd';
-    if (j === 3 && k !== 13) return 'rd';
-    return 'th';
+    if (this.winnersArray.length > 1) {
+          this.others = this.winnersArray.slice(1);
+    }
   }
 
   closeModal(): void {
