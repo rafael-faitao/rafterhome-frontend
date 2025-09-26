@@ -1,0 +1,16 @@
+<div class="live-race">
+    <div class="stage">
+        <div class="drones">
+            <app-drone *ngFor="let drone of drones;let i = index" 
+            [drone]="drone" 
+            [trackConfig]="trackConfig"
+            (onDroneLaunched)="launchDrone(i)"></app-drone>
+        </div>
+        <div class="track">
+            <div class="finish-line" [style.bottom]="trackConfig.stopHeight * 11 + 'rem'">
+                End
+            </div>
+        </div>
+            
+    </div>
+</div>
