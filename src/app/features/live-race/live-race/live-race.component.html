@@ -11,6 +11,12 @@
                 End
             </div>
         </div>
-            
     </div>
+
+    <!-- Scoreboard Modal -->
+    <app-scoreboard-modal 
+        *ngIf="showWinnersModal"
+        [winnersArray]="winnersArray" 
+        (closeModalEvent)="resetRace()">
+    </app-scoreboard-modal>
 </div>

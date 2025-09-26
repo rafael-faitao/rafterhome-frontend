@@ -1,0 +1,14 @@
+<div class="drone-container">
+    <div class="drone" 
+    [style.transitionDuration]="drone.speedArray[drone.currentStop] + 'ms'"
+    [style.bottom]="trackConfig.stopHeight * drone.currentStop + 'rem'">
+
+    </div>
+
+    <div class="launch">
+        <button (click)="launchDrone()">
+            <span *ngIf="isFlying; else playIcon">&#10074;&#10074;</span>
+            <ng-template #playIcon>&#9658;</ng-template>
+        </button>
+    </div>
+</div>
